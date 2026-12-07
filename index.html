@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/script.js" defer></script>
+    <title>Launch Game</title>
+</head>
+<body>
+    <div class="wrapper">
+        <div class="message">
+            <div class="message-text"></div>
+        </div>
+        <div class="background-blur">
+            <div class="logo"><img src="assets/logo.png" alt=""></div>
+            <div class="christmas-tree">
+                <ul class="tree">
+
+                    <li class="light-section pre-stage">
+                        <p class="stage-text">PRE-IXTAGE</p>
+                        <div class="pre-stage-lights">
+                            <div class="pre-stage-light lights-on">
+                                <div class="light-bulb pre-stage-bulb"></div>
+                                <div class="light-bulb pre-stage-bulb"></div>
+                            </div>
+                            <div class="pre-stage-light lights-on">
+                                <div class="light-bulb pre-stage-bulb"></div>
+                                <div class="light-bulb pre-stage-bulb"></div>
+                            </div>
+                        </div>
+
+                </li>
+
+                    <li class="light-section stage"> 
+                        <p class="stage-text">IXTAGE</p>
+                        <div class="stage-lights">
+                            <div class="stage-light">
+                                <div class="light-bulb stage-bulb"></div>
+                                <div class="light-bulb stage-bulb"></div>
+                            </div>
+                            <div class="stage-light">
+                                <div class="light-bulb stage-bulb"></div>
+                                <div class="light-bulb stage-bulb"></div>
+                            </div>
+                        </div>
+                    </li>
+
+                    <li class="blackbar-vert"></li>
+
+                    <!-- Yellow Lights -->
+
+                    <li data-tree-lights="yellow" class="light-section  yellow-light">
+                        <div class="light-bulb light-bulb--yellow"></div>
+                        <div class="blackbar"></div>
+                        <div class="light-bulb light-bulb--yellow"></div>
+                    </li>
+
+                    <li class="blackbar-vert">B</li>
+
+                    <li data-tree-lights="yellow"  class="light-section yellow-light">
+                        <div class="light-bulb light-bulb--yellow"></div>
+                        <div class="blackbar">O</div>
+                        <div class="light-bulb light-bulb--yellow"></div>
+                    </li>
+
+                    <li class="blackbar-vert">O</li>
+
+                    <li data-tree-lights="yellow"  class="light-section yellow-light">
+                        <div class="light-bulb light-bulb--yellow"></div>
+                        <div class="blackbar">S</div>
+                        <div class="light-bulb light-bulb--yellow"></div>
+                    </li>
+
+                    <!-- Green Light -->
+
+                    <li class="blackbar-vert">T</li>
+
+                    <li data-tree-lights="green"  class="light-section green-light">
+                        <div class="light-bulb light-bulb--green"></div>
+                        <div class="blackbar">E</div>
+                        <div class="light-bulb light-bulb--green"></div>
+                    </li>
+
+                    <!-- Red Light -->
+
+                    <li class="blackbar-vert">D</li>
+
+                    <li data-tree-lights="red"  class="light-section Red-light">
+                        <div class="light-bulb light-bulb--red"></div>
+                        <div class="blackbar"></div>
+                        <div class="light-bulb light-bulb--red"></div>
+                    </li>
+                </ul>
+                
+            </div>
+            <div class="launch-control">
+                <div class="btn-border">
+                    <button class="launch-btn"><p>Launch control</p></button>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

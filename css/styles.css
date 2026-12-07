@@ -1,0 +1,266 @@
+/* --------------------------------------------- */
+/* IMPORTS */
+/* --------------------------------------------- */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400..900&display=swap');
+
+/* --------------------------------------------- */
+/* ANIMATIONS */
+/* --------------------------------------------- */
+
+@keyframes showMessage {
+  0% {
+    left: -50%;
+  }
+
+  25% {
+    left: 50%;
+  }
+
+  50% {
+    left: 50%;
+  }
+
+  75% {
+    left: 50%;
+  }
+
+  100% {
+    left: -50%;
+  }
+}
+
+/* --------------------------------------------- */
+/* GENERAL STYLING */
+/* --------------------------------------------- */
+
+html {
+  height: 100%;
+}
+
+body {
+  height: 100%;
+  background-color: rgb(0, 0, 0);
+  overflow-x: hidden;
+}
+.wrapper {
+  display: grid;
+  border: 1px solid black;
+  min-height: 100%;
+  max-width: 700px;
+  margin: 0 auto;
+  background-image: url(../assets/background.jpg);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+}
+
+.background-blur {
+  height: 100%;
+  width: 100%;
+  background-color: #02020257;
+  backdrop-filter: blur(1px);
+}
+
+/* --------------------------------------------- */
+/* MESSAGE BOX */
+/* --------------------------------------------- */
+
+.message{
+  position: absolute;
+  top: 50%;
+  left: -50%;
+  transform: translateX(-50%);
+  z-index: 100;
+  background-image: linear-gradient(120deg, rgb(196, 0, 0) 10%, rgba(255, 196, 0, 0.8) 100%);
+  padding: 5px;
+  border-radius: 5px;
+  box-shadow: 5px 5px 10px 5px rgba(0, 0, 0, 0.671);
+  transition: left 0.5s ease-in-out;
+}
+
+.message-text {
+  font-size: 2.5rem ;
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 500;
+  background-color: rgb(13, 13, 14);
+  min-width: 200px;
+  padding: 0.250rem;
+  text-align: center;
+  color: rgb(151, 0, 0);
+  border-radius: 5px;
+  
+}
+
+.message.open {
+  animation: showMessage 2s ease-in-out forwards;
+}
+
+/* --------------------------------------------- */
+/* LOGO*/
+/* --------------------------------------------- */
+
+
+.logo > img {
+  padding: 1rem;
+  margin: 0 auto;
+  width: 80%;
+}
+
+/* --------------------------------------------- */
+/* CHRISTMAS TREE */
+/* --------------------------------------------- */
+
+.christmas-tree {
+  --tree-size: clamp(70px, 25vw, 130px);
+  display: flex;
+  justify-content: center;
+  font-size: calc(var(--tree-size) * 0.13);
+}
+
+.tree {
+  --tree-shadow: 3px 3px 5px 1px rgba(0, 0, 0, 0.671);
+  list-style: none;
+  padding: 0;
+  display: grid;
+  place-items: center;
+}
+
+.pre-stage,
+.stage {
+  box-shadow: var(--tree-shadow);
+  padding-block: 0.25rem;
+  border-radius: 3px;
+  color: white;
+  background-color: black;
+  display: flex;
+  flex-direction: column;
+}
+
+.pre-stage-lights,
+.stage-lights {
+  padding-inline: 1rem;
+  display: flex;
+  justify-content: space-between;
+  width: calc(var(--tree-size) * 1.5);
+}
+
+.pre-stage-light,
+.stage-light {
+  display: flex;
+}
+
+.blackbar {
+  box-shadow: var(--tree-shadow);
+  color: white;
+  text-align: center;
+  width: calc(var(--tree-size) * 0.5);
+  height: calc(var(--tree-size) * 0.2);
+  background-color: black;
+  margin: calc(-1 * var(--tree-size) * 0.03);
+}
+
+.blackbar-vert {
+  box-shadow: var(--tree-shadow);
+  display: grid;
+  place-items: center;
+  color: white;
+  text-align: center;
+  height: calc(var(--tree-size) * 0.35);
+  width: calc(var(--tree-size) * 0.2);
+  margin-block: calc(-1 * var(--tree-size) * 0.1);
+  background-color: black;
+}
+
+.light-section {
+  display: flex;
+  align-items: center;
+}
+
+.light-bulb {
+  filter: brightness(20%);
+  height: calc(var(--tree-size) * 0.35);
+  aspect-ratio: 1;
+  border: 4px solid rgb(0, 0, 0);
+  border-radius: 50%;
+  box-shadow:
+    inset 0px 0px 10px 4px rgba(0, 0, 0, 0.507),
+    var(--tree-shadow);
+}
+
+/* --------------------------------------------- */
+/* LIGHT BULBS */
+/* --------------------------------------------- */
+
+.pre-stage-bulb,
+.stage-bulb {
+  height: calc(var(--tree-size) * 0.2);
+  background-color: rgb(255, 255, 1);
+  filter: brightness(40%);
+}
+
+.light-bulb--yellow {
+  background-color: rgb(255, 255, 1);
+}
+.light-bulb--green {
+  background-color: rgb(1, 216, 1);
+}
+.light-bulb--red {
+  background-color: red;
+}
+
+.lights-on > .light-bulb {
+  filter: brightness(170%);
+}
+
+/* --------------------------------------------- */
+/* LAUNCH BUTTON */
+/* --------------------------------------------- */
+
+.launch-control {
+  --button-size: clamp(80px, 30vw, 120px);
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(2rem, 5vw, 5rem);
+  margin-bottom: 2rem;
+}
+
+.btn-border {
+  aspect-ratio: 1;
+  height: calc(var(--button-size) + 20px);
+  background-color: rgb(109, 0, 0);
+  box-shadow:
+    inset 0px 0px 5px 1px rgba(0, 0, 0, 0.671),
+    3px 3px 5px 1px rgba(0, 0, 0, 0.671);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+
+.launch-btn {
+  padding: 0;
+  cursor: pointer;
+  border: none;
+  box-shadow:
+    inset 0px 0px 10px 5px rgba(0, 0, 0, 0.671),
+    0px 0px 5px 2px rgba(0, 0, 0, 0.671);
+  border-radius: 50%;
+  width: var(--button-size);
+  aspect-ratio: 1;
+  text-transform: uppercase;
+  font-weight: 900;
+  background-color: rgb(168, 0, 0);
+  color: rgb(231, 231, 231);
+  letter-spacing: 1px;
+  font-size: clamp(0.6rem, 3vw, 0.8rem);
+}
+
+.launch-btn:active {
+  box-shadow:
+    inset 0px 0px 10px 6px rgba(0, 0, 0, 0.671),
+    0px 0px 3px 2px rgba(0, 0, 0, 0.671);
+  scale: 98%;
+}
+
+.launch-btn > p {
+  pointer-events: none;
+}
