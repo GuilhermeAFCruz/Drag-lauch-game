@@ -7,17 +7,28 @@ let messageText = '';
 let lightsDelay = null;
 let isGreenLightOn = false;
 let isRedLightOn = false;
+// ---------------------------------
+// Button Functions
+// ---------------------------------
 
-launchBtn.addEventListener('mousedown', startGame);
+launchBtn.addEventListener('contextmenu', (e) => e.preventDefault());
+launchBtn.addEventListener('pointerdown', handlePointerDown);
+launchBtn.addEventListener('pointerup', stopLights);
 
-launchBtn.addEventListener('mouseup', stopLights);
+function handlePointerDown(e) {
+  e.preventDefault();
+  startGame();
+}
 
 // ---------------------------------
 // Game States Function
 // ---------------------------------
 
 function startGame() {
-    if (isRedLightOn || isGreenLightOn) {
+
+  if (messageIsOpen) return;
+
+  if (isRedLightOn || isGreenLightOn) {
     restartGame();
   }
 
@@ -49,27 +60,50 @@ function restartGame() {
     });
 }
 
+let messageIsOpen = false;
+
 function stopInteractions() {
-    launchBtn.removeEventListener('mousedown', startGame);
-    launchBtn.removeEventListener('mouseup', stopLights);
+  messageIsOpen = true;
+  launchBtn.disabled = true;
+  launchBtn.removeEventListener('pointerdown', handlePointerDown);
+  launchBtn.removeEventListener('pointerup', stopLights);
+  console.log('Tirou');
 }
 
 function startInteractions() {
-  launchBtn.addEventListener('mousedown', startGame);
-  launchBtn.addEventListener('mouseup', stopLights);
+  messageIsOpen = false;
+  launchBtn.disabled = false;
+  launchBtn.addEventListener('pointerdown', handlePointerDown);
+  launchBtn.addEventListener('pointerup', stopLights);
+  console.log('Colocou');
 }
+
+
 // ---------------------------------
 // Message Box Functions
 // ---------------------------------
 
+function handleMessageEnd(event) {
+  // Only react when the animation on `message` itself finishes
+  if (event.target !== message) return;
+
+  message.classList.remove('open');
+  message.removeEventListener('animationend', handleMessageEnd);
+  startInteractions();
+}
+
 function showHideMessage(text) {
-    stopInteractions();
+  stopInteractions();
   messageTextBox.textContent = text;
-    message.classList.toggle('open');
-  message.addEventListener('animationend', () => {
-      message.classList.remove('open');
-      startInteractions();
-  });
+
+  // Make sure we don't have an old listener waiting around
+  message.removeEventListener('animationend', handleMessageEnd);
+
+  // Restart the open-and-close animation cleanly
+  message.classList.remove('open');
+  message.classList.add('open');
+
+  message.addEventListener('animationend', handleMessageEnd);
 }
 
 // ---------------------------------
